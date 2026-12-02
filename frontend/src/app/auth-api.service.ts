@@ -1,3 +1,5 @@
+
+import { API_BASE_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -18,17 +20,56 @@ export interface AppNotification {
 @Injectable({ providedIn: 'root' })
 export class AuthApiService {
   private readonly http = inject(HttpClient);
-  me(): Observable<AppUser> { return this.http.get<AppUser>('/api/auth/me', { withCredentials: true }); }
-  signIn(credential: string): Observable<{ user: AppUser }> { return this.http.post<{ user: AppUser }>('/api/auth/google', { credential }, { withCredentials: true }); }
-  logout(): Observable<{ status: string }> { return this.http.post<{ status: string }>('/api/auth/logout', {}, { withCredentials: true }); }
-  createClaim(itemId: string, message: string): Observable<ClaimRecord> { return this.http.post<ClaimRecord>(`/api/items/${encodeURIComponent(itemId)}/claims`, { message }, { withCredentials: true }); }
-  myClaims(): Observable<ClaimRecord[]> { return this.http.get<ClaimRecord[]>('/api/claims/mine', { withCredentials: true }); }
-  notifications(): Observable<AppNotification[]> { return this.http.get<AppNotification[]>('/api/notifications/mine', { withCredentials: true }); }
-  markNotificationRead(id: string): Observable<{ id: string; read: boolean }> { return this.http.patch<{ id: string; read: boolean }>(`/api/notifications/${encodeURIComponent(id)}/read`, {}, { withCredentials: true }); }
-  markAllNotificationsRead(): Observable<{ updated: number }> { return this.http.patch<{ updated: number }>('/api/notifications/read-all', {}, { withCredentials: true }); }
-  adminOverview(): Observable<Record<string, number>> { return this.http.get<Record<string, number>>('/api/admin/overview', { withCredentials: true }); }
-  adminItems(): Observable<AdminItem[]> { return this.http.get<AdminItem[]>('/api/admin/items', { withCredentials: true }); }
-  adminClaims(): Observable<AdminClaim[]> { return this.http.get<AdminClaim[]>('/api/admin/claims', { withCredentials: true }); }
-  reviewItem(id: string, decision: 'APPROVE' | 'REJECT'): Observable<AdminItem> { return this.http.patch<AdminItem>(`/api/admin/items/${encodeURIComponent(id)}/review`, { decision }, { withCredentials: true }); }
-  decideClaim(id: string, decision: 'APPROVE' | 'REJECT'): Observable<ClaimRecord> { return this.http.patch<ClaimRecord>(`/api/admin/claims/${encodeURIComponent(id)}/decision`, { decision }, { withCredentials: true }); }
+
+  me(): Observable<AppUser> {
+    return this.http.get<AppUser>(`${API_BASE_URL}/api/auth/me`, { withCredentials: true });
+  }
+
+  signIn(credential: string): Observable<{ user: AppUser }> {
+    return this.http.post<{ user: AppUser }>(`${API_BASE_URL}/api/auth/google`, { credential }, { withCredentials: true });
+  }
+
+  logout(): Observable<{ status: string }> {
+    return this.http.post<{ status: string }>(`${API_BASE_URL}/api/auth/logout`, {}, { withCredentials: true });
+  }
+
+  createClaim(itemId: string, message: string): Observable<ClaimRecord> {
+    return this.http.post<ClaimRecord>(`${API_BASE_URL}/api/items/${encodeURIComponent(itemId)}/claims`, { message }, { withCredentials: true });
+  }
+
+  myClaims(): Observable<ClaimRecord[]> {
+    return this.http.get<ClaimRecord[]>(`${API_BASE_URL}/api/claims/mine`, { withCredentials: true });
+  }
+
+  notifications(): Observable<AppNotification[]> {
+    return this.http.get<AppNotification[]>(`${API_BASE_URL}/api/notifications/mine`, { withCredentials: true });
+  }
+
+  markNotificationRead(id: string): Observable<{ id: string; read: boolean }> {
+    return this.http.patch<{ id: string; read: boolean }>(`${API_BASE_URL}/api/notifications/${encodeURIComponent(id)}/read`, {}, { withCredentials: true });
+  }
+
+  markAllNotificationsRead(): Observable<{ updated: number }> {
+    return this.http.patch<{ updated: number }>(`${API_BASE_URL}/api/notifications/read-all`, {}, { withCredentials: true });
+  }
+
+  adminOverview(): Observable<Record<string, number>> {
+    return this.http.get<Record<string, number>>(`${API_BASE_URL}/api/admin/overview`, { withCredentials: true });
+  }
+
+  adminItems(): Observable<AdminItem[]> {
+    return this.http.get<AdminItem[]>(`${API_BASE_URL}/api/admin/items`, { withCredentials: true });
+  }
+
+  adminClaims(): Observable<AdminClaim[]> {
+    return this.http.get<AdminClaim[]>(`${API_BASE_URL}/api/admin/claims`, { withCredentials: true });
+  }
+
+  reviewItem(id: string, decision: 'APPROVE' | 'REJECT'): Observable<AdminItem> {
+    return this.http.patch<AdminItem>(`${API_BASE_URL}/api/admin/items/${encodeURIComponent(id)}/review`, { decision }, { withCredentials: true });
+  }
+
+  decideClaim(id: string, decision: 'APPROVE' | 'REJECT'): Observable<ClaimRecord> {
+    return this.http.patch<ClaimRecord>(`${API_BASE_URL}/api/admin/claims/${encodeURIComponent(id)}/decision`, { decision }, { withCredentials: true });
+  }
 }

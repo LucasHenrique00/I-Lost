@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -413,7 +414,9 @@ export class App implements OnInit {
       icon: this.iconForCategory(category),
       color: colors[record.category],
       description: record.description || 'Sem detalhes adicionais.',
-      imageUrl: record.imageUrl,
+      imageUrl: record.imageUrl
+        ? `${API_BASE_URL}${record.imageUrl}`
+        : null,
       reporterId: record.reporterId,
     };
   }

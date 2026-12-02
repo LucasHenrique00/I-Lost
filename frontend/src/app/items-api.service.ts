@@ -1,3 +1,5 @@
+
+import { API_BASE_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -39,7 +41,7 @@ export class ItemsApiService {
   private readonly http = inject(HttpClient);
 
   listItems(): Observable<ApiItemRecord[]> {
-    return this.http.get<ApiItemRecord[]>('/api/items?take=50');
+    return this.http.get<ApiItemRecord[]>(`${API_BASE_URL}/api/items?take=50`);
   }
 
   createItem(payload: CreateItemPayload, photo?: File): Observable<ApiItemRecord> {
@@ -51,6 +53,6 @@ export class ItemsApiService {
     formData.append('location', payload.location);
     formData.append('occurredAt', payload.occurredAt);
     if (photo) formData.append('photo', photo, photo.name);
-    return this.http.post<ApiItemRecord>('/api/items', formData, { withCredentials: true });
+    return this.http.post<ApiItemRecord>(`${API_BASE_URL}/api/items`, formData, { withCredentials: true });
   }
 }
